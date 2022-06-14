@@ -4,7 +4,7 @@
 ## 001.如何使用vClash
 
 
-### 安装vClash
+### 001.安装vClash
 最新版本安装包存放到release目录中，对应下载链接:
 
 
@@ -16,7 +16,7 @@
 
 路由器插件的安装方法使用 **“离线安装”**，安装前遇到**非法关键词检测**问题可以看下面解决方法。
 
-### 离线安装非法关键词检测不通过怎么办？这样解决。
+#### 离线安装非法关键词检测不通过怎么办？这样解决。
 
 
 **离线安装**时，非法关键词检测是在`ks_tar_install.sh`脚本中设置的，检测关键词信息如下：
@@ -39,7 +39,7 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 
 就这样，以后可以通过离线上传安装了。
 
-### 001.配置vClash-代理订阅源
+### 002.配置vClash-代理订阅源
 > vClash实际上安装后即可启动使用，因为配置文件已经内置了，但没有代理节点启动了网络也是有问题的。因此，还是需要 **添加自己的代理节点** 或者更新一下 **订阅源** 才可以。
 
 添加代理节点:
@@ -48,7 +48,7 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 2. 有机场订阅源HTTP链接: 推荐 在**节点管理**页面中添加，也可以在 **订阅管理**中添加订阅源URL地址，两者更新的代理节点区别是:添加的代理组不一样，使用的命令不一样，前者使用uri_decoder,或者使用curl。
 3. 网上找的免费订阅源HTTP链接: 因为这种免费HTTP订阅源不稳定，推荐在**订阅管理**中添加，而**节点管理**适合保存自己私人的订阅源。
 
-### 002.配置vClash-黑名单白名单规则
+### 003.配置vClash-黑名单白名单规则
 
 配置rule规则前提： [阅读clash官网rule订阅规则配置方法](https://github.com/Dreamacro/clash/wiki/premium-core-features#rule-providers)
 
@@ -66,7 +66,7 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 
 如果你又别的想法，也可以自己修改 **./ruleset/rule_basic.yaml**文件实现。
 
-### 003.在线编辑页面使用说明
+### 004.在线编辑页面使用说明
 
 **在线编辑**页面提供了编辑文件的功能，类似一个简易的编辑器，没有任何按钮，编辑过程通过下面几个快捷键实现:
 
@@ -83,7 +83,7 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 
 如果编辑文件没保存就点击其他页面时会提示是否保存编辑内容，不会担心忘记保存而丢失配置情况了。
 
-### 是否升级新版本clash?使用Clash版本建议
+### 005.是否升级新版本clash?使用Clash版本建议
 
 如果你使用最新版本的Clash程序发现不正常(例如：每次重启后都需要设置节点信息，无法保存select模式节点信息)，那么建议你更换到[Clash Premium 2021.09.15 版本](https://github.com/vlikev/clash_binary/tree/f3c4db627f8d091682dc26d5bfe5efd7ad93a8f4/premium/)。
 
@@ -101,7 +101,7 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 如果你打算开发一个自己的插件，多阅读一些插件的代码对你非常有帮助的。
 
 
-### vClash插件基本目录结构
+### 001.vClash插件基本目录结构
 
 下面是vClash源码的目录结构:
 
@@ -134,7 +134,7 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
     └── Module_clash.asp
 ```
 
-### vClash功能说明
+### 002.vClash功能说明
 
 看到上面的目录结构后，只有一个功能脚本 **clash_control.sh**文件，这是大部分插件的基本样子了，具体有什么功能都是通过将参数传递给clash_control.sh来决定。
 
@@ -146,9 +146,8 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 
 以上就是vClash包含的内容了。
 
-### 实现功能简述
-
-
+### 003.实现功能简述
+>待更新
 
 
 ## 003.koolshare开发的API知识
@@ -159,7 +158,7 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 - [SukkaW分享的软件中心API文档说明](https://github.com/SukkaW/Koolshare-OpenWrt-API-Documents)
 - [httpdb-软件中心API源码](https://github.com/thesadboy/httpdb)
 
-### 关于执行shell脚本返回值如何实现JSON数据传递?
+### 001.关于执行shell脚本返回值如何实现JSON数据传递?
 
 常规的方式返回结果就是个字符串数据，调用方法为:
 
