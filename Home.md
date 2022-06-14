@@ -93,7 +93,6 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 
 如果你使用的不是jffs2类型文件系统，比如自己动手改成了 **ext4**类型文件系统，可以更新到最新版本。
 
-
 ### 006.关于内存使用率问题-clash不能被黑锅
 
 **clash内存占用太大怎么办？**
@@ -106,13 +105,12 @@ sed -i 's/local ILLEGAL_KEYWORDS=.*/local ILLEGAL_KEYWORDS="xxxxxxxxxxxxxxxxxxx"
 
 - 情况一:DNS配置错误导致,配置过多DNS也没好处，比如谷歌的DoH和DoT无法使用，所以发送的DNS请求无应答(状态是SYN_SENT),解决方法是**删掉无效的DNS**,例如下面情况:
 
-    lsof -p 11833| grep -i syn
-    clash   11833 root   56u     inet 33184179      0t0      TCP you-public-ip:41808->8.8.8.8:853 (SYN_SENT)
-    clash   11833 root   59u     inet 33184180      0t0      TCP you-public-ip:37848->1.1.1.1:853 (SYN_SENT)
-    clash   11833 root   60u     inet 33184181      0t0      TCP you-public-ip:58164->8.8.8.8:https (SYN_SENT)
+        lsof -p 11833| grep -i syn
+        clash   11833 root   56u     inet 33184179      0t0      TCP you-public-ip:41808->8.8.8.8:853 (SYN_SENT)
+        clash   11833 root   59u     inet 33184180      0t0      TCP you-public-ip:37848->1.1.1.1:853 (SYN_SENT)
+        clash   11833 root   60u     inet 33184181      0t0      TCP you-public-ip:58164->8.8.8.8:https (SYN_SENT)
 
 - 情况二:使用规则文件过大导致, 网上分享的某些规则集文件非常大，加载到内存中会导致占用内存空间增大，这种情况就只能通过**精简rule规则文件**来达到 **减少内存占用**效果。
-
 
 
 
